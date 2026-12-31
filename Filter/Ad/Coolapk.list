@@ -1,0 +1,29 @@
+# NAME: Coolapk
+# AUTHOR: Qpmzppqam
+# REPO: https://github.com/Qpmzppqam/RulesForQuantumultX
+# DESC: 酷安 16.7.7（iOS）开屏/信息流广告屏蔽 · 域名级分流
+# UPDATED: 2026-12-31
+# SOURCE: iPhone 实抓（mitmproxy，182 秒 / 酷安相关 1303 条请求）
+# NOTE: 仅第三方广告联盟域名。api.coolapk.com、image.coolapk.com、avatar.coolapk.com、
+#       da.dun.163.com、tdid.m.qq.com、119.29.29.88/90 等功能与风控域名均未列入，勿自行扩大。
+#       配套路径级规则见 Rewrite/Coolapk.conf（其末尾 hostname 行由 QX 自动并入 MITM）。
+# RULE-COUNT: 11
+
+# ---------- 穿山甲 Pangle（字节跳动）· 主力广告源 ----------
+HOST-SUFFIX,pangolin-sdk-toutiao.com,reject
+HOST-SUFFIX,pangolin-sdk-toutiao1.com,reject
+HOST-SUFFIX,pangolin-sdk-toutiao-b.com,reject
+HOST-SUFFIX,pglstatp-toutiao.com,reject
+HOST-SUFFIX,ctobsnssdk.com,reject
+
+# ---------- 优量汇 GDT（腾讯） ----------
+HOST-SUFFIX,gdt.qq.com,reject
+HOST,sdk.e.qq.com,reject
+HOST-SUFFIX,ugdtimg.com,reject
+
+# ---------- 阿里妈妈 Tanx ----------
+HOST,sdk-config.tanx.com,reject
+HOST,et.tanx.com,reject
+
+# ---------- 京东联盟 ksdk ----------
+HOST,dg.k.jd.com,reject

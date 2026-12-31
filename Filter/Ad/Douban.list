@@ -1,0 +1,44 @@
+# NAME: Douban
+# AUTHOR: Qpmzppqam
+# REPO: https://github.com/Qpmzppqam/RulesForQuantumultX
+# DESC: 豆瓣 7.140.0（iOS）开屏/信息流/电影页广告屏蔽 · 域名级分流
+# UPDATED: 2026-12-31
+# SOURCE: iPhone 实抓（mitmproxy，约 165 秒 / 豆瓣相关 906 条请求）
+# NOTE: 不含豆瓣主接口 frodo.douban.com、api.douban.com 及 *.doubanio.com 图片域。
+#       豆瓣自有广告接口（frodo.douban.com/api/v2/erebor/feed_ad、/api/v2/movie/ad、
+#       api.douban.com/v2/app_ads/、img*.doubanio.com/view/dale-online/dale_ad/）
+#       走 Rewrite/Douban.conf 的路径级规则，勿在此按域名拦。
+#       快手联盟上报域名 open.e.kuaishou.com 同时是快手开放平台公共域，已移到 Rewrite/Douban.conf 按路径拦。
+#       登录与风控相关（dypnsapi-dualstack.aliyuncs.com 一键取号、*.weixin.qq.com 微信 SDK、
+#       amonsul.douban.com、mum.hzchengdun.com、119.29.29.90/96 HTTPDNS）均未列入，勿自行扩大。
+# RULE-COUNT: 12
+
+# ---------- 穿山甲 Pangle（字节跳动）----------
+HOST-SUFFIX,pangolin-sdk-toutiao.com,reject
+HOST-SUFFIX,pangolin-sdk-toutiao1.com,reject
+HOST-SUFFIX,pangolin-sdk-toutiao-b.com,reject
+HOST-SUFFIX,pglstatp-toutiao.com,reject
+HOST-SUFFIX,ctobsnssdk.com,reject
+
+# ---------- 优量汇 GDT（腾讯）----------
+HOST-SUFFIX,gdt.qq.com,reject
+HOST,sdk.e.qq.com,reject
+HOST-SUFFIX,ugdtimg.com,reject
+
+# ---------- 快手联盟 ----------
+HOST-SUFFIX,adkwai.com,reject
+HOST,v66-ad.ndcjl.com,reject
+
+# ---------- 百度积分墙 ----------
+HOST,integralwall.baidu.com,reject
+
+# ---------- 豆瓣自有广告平台（库存 stock / 竞价 frodo_bid / 计数 count / 插屏 interstitial）----------
+HOST-SUFFIX,erebor.douban.com,reject
+
+# ---------- 可选（默认注释）：京东联盟在豆瓣只做了初始化、本次未出广告；若发现京东广告再启用 ----------
+# HOST,dg.k.jd.com,reject
+# HOST,janapi.jd.com,reject
+# HOST,mapi.m.jd.com,reject
+# HOST,knicks.jd.com,reject
+# HOST,xlog.jd.com,reject
+# HOST,orbit.jd.com,reject
