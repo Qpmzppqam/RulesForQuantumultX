@@ -9,6 +9,17 @@ Quantumult X 专用规则集：**分流（Filter）+ 重写（Rewrite）**，按
 | 酷安 Coolapk | 16.7.7 | [Filter/Advertising/Coolapk.list](Filter/Advertising/Coolapk.list) | [Rewrite/Coolapk.conf](Rewrite/Coolapk.conf) |
 | 豆瓣 Douban | 7.140.0 | [Filter/Advertising/Douban.list](Filter/Advertising/Douban.list) | [Rewrite/Douban.conf](Rewrite/Douban.conf) |
 
+### 汇总文件（全部 App 合并）
+
+不想逐个引用单 App 文件时，可直接用汇总文件，内容等价于上表全部规则去重合并：
+
+| 汇总 | 路径 | 内容 |
+| --- | --- | --- |
+| 分流汇总 | [Filter/Advertising/Advertising.list](Filter/Advertising/Advertising.list) | 15 条（Coolapk 11 + Douban 12，去重 8 条） |
+| 重写汇总 | [Rewrite/Rewrite.conf](Rewrite/Rewrite.conf) | 11 条规则 + 12 个自动 MITM 主机（两 App 去重合并） |
+
+> 汇总文件是静态合并产物：新增或修改单 App 规则后需重新生成。各 App 的可选/调优注释项只保留在单 App 文件里。
+
 ## 使用方法
 
 Raw 直链格式（`main` 分支，更新后链接不变）：

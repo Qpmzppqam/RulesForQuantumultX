@@ -1,0 +1,38 @@
+# NAME: Advertising (All Apps)
+# AUTHOR: Qpmzppqam
+# REPO: https://github.com/Qpmzppqam/RulesForQuantumultX
+# DESC: 汇总：Filter/Advertising 下全部 App 广告分流规则，已去重合并
+# UPDATED: 2026-12-31
+# SOURCE: Coolapk.list（11）+ Douban.list（12），去重 8 条
+# NOTE: 单 App 规则更新后需重新合并本文件。每条规则的抓包依据、误杀风险与放行说明见同目录单 App 文件。
+#       本文件只含第三方广告联盟与豆瓣自有广告平台域名；主接口、图片 CDN、登录与风控域名均未列入，勿自行扩大。
+# RULE-COUNT: 15
+
+# ---------- 穿山甲 Pangle（字节跳动）· 酷安 / 豆瓣 ----------
+HOST-SUFFIX,pangolin-sdk-toutiao.com,reject
+HOST-SUFFIX,pangolin-sdk-toutiao1.com,reject
+HOST-SUFFIX,pangolin-sdk-toutiao-b.com,reject
+HOST-SUFFIX,pglstatp-toutiao.com,reject
+HOST-SUFFIX,ctobsnssdk.com,reject
+
+# ---------- 优量汇 GDT（腾讯）· 酷安 / 豆瓣 ----------
+HOST-SUFFIX,gdt.qq.com,reject
+HOST,sdk.e.qq.com,reject
+HOST-SUFFIX,ugdtimg.com,reject
+
+# ---------- 阿里妈妈 Tanx · 酷安 ----------
+HOST,sdk-config.tanx.com,reject
+HOST,et.tanx.com,reject
+
+# ---------- 京东联盟 ksdk · 酷安 ----------
+HOST,dg.k.jd.com,reject
+
+# ---------- 快手联盟 · 豆瓣 ----------
+HOST-SUFFIX,adkwai.com,reject
+HOST,v66-ad.ndcjl.com,reject
+
+# ---------- 百度积分墙 · 豆瓣 ----------
+HOST,integralwall.baidu.com,reject
+
+# ---------- 豆瓣自有广告平台（库存 / 竞价 / 计数 / 插屏）· 豆瓣 ----------
+HOST-SUFFIX,erebor.douban.com,reject
