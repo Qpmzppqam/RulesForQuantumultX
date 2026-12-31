@@ -16,7 +16,7 @@ Quantumult X 专用规则集：**分流（Filter）+ 重写（Rewrite）**，按
 | 汇总 | 路径 | 内容 |
 | --- | --- | --- |
 | 分流汇总 | [Filter/Advertising/Advertising.list](Filter/Advertising/Advertising.list) | 15 条（Coolapk 11 + Douban 12，去重 8 条） |
-| 重写汇总 | [Rewrite/Rewrite.conf](Rewrite/Rewrite.conf) | 11 条规则 + 12 个自动 MITM 主机（两 App 去重合并） |
+| 重写汇总 | [Rewrite/Advertising.conf](Rewrite/Advertising.conf) | 11 条规则 + 12 个自动 MITM 主机（两 App 去重合并） |
 
 > 汇总文件是静态合并产物：新增或修改单 App 规则后需重新生成。各 App 的可选/调优注释项只保留在单 App 文件里。
 
