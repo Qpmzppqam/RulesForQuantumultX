@@ -6,8 +6,8 @@ Quantumult X 专用规则集：**分流（Filter）+ 重写（Rewrite）**，按
 
 | App | 版本 | 分流 Filter | 重写 Rewrite（含自动 MITM） |
 | --- | --- | --- | --- |
-| 酷安 Coolapk | 16.7.7 | [Filter/Ad/Coolapk.list](Filter/Ad/Coolapk.list) | [Rewrite/Coolapk.conf](Rewrite/Coolapk.conf) |
-| 豆瓣 Douban | 7.140.0 | [Filter/Ad/Douban.list](Filter/Ad/Douban.list) | [Rewrite/Douban.conf](Rewrite/Douban.conf) |
+| 酷安 Coolapk | 16.7.7 | [Filter/Advertising/Coolapk.list](Filter/Advertising/Coolapk.list) | [Rewrite/Coolapk.conf](Rewrite/Coolapk.conf) |
+| 豆瓣 Douban | 7.140.0 | [Filter/Advertising/Douban.list](Filter/Advertising/Douban.list) | [Rewrite/Douban.conf](Rewrite/Douban.conf) |
 
 ## 使用方法
 
@@ -21,8 +21,8 @@ https://raw.githubusercontent.com/Qpmzppqam/RulesForQuantumultX/main/<路径>
 
 ```ini
 [filter_remote]
-https://raw.githubusercontent.com/Qpmzppqam/RulesForQuantumultX/main/Filter/Ad/Coolapk.list, tag=Coolapk Ad, enabled=true
-https://raw.githubusercontent.com/Qpmzppqam/RulesForQuantumultX/main/Filter/Ad/Douban.list, tag=Douban Ad, enabled=true
+https://raw.githubusercontent.com/Qpmzppqam/RulesForQuantumultX/main/Filter/Advertising/Coolapk.list, tag=Coolapk Ad, enabled=true
+https://raw.githubusercontent.com/Qpmzppqam/RulesForQuantumultX/main/Filter/Advertising/Douban.list, tag=Douban Ad, enabled=true
 
 [rewrite_remote]
 https://raw.githubusercontent.com/Qpmzppqam/RulesForQuantumultX/main/Rewrite/Coolapk.conf, tag=Coolapk Rewrite, enabled=true
@@ -43,6 +43,6 @@ https://raw.githubusercontent.com/Qpmzppqam/RulesForQuantumultX/main/Rewrite/Dou
 ## 文件约定
 
 ```text
-Filter/Ad/<App>.list      QX 远程分流资源，行格式：HOST-SUFFIX,domain,reject
+Filter/Advertising/<App>.list      QX 远程分流资源，行格式：HOST-SUFFIX,domain,reject
 Rewrite/<App>.conf        QX 远程重写资源，行格式：正则 url reject[-dict|-img|-200]，末尾 hostname = 自动 MITM 列表
 ```
